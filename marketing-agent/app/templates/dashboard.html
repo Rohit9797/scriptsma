@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ brand.name }} — Instagram Marketing Agent</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --teal: #14b8a6;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.ok { color: #86efac; border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); }
+    .pill.warn { color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); }
+    button, .btn {
+      cursor: pointer; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; font-weight: 600;
+      background: var(--panel-2); color: var(--text); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover, .btn:hover { border-color: #475569; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: var(--accent-hover); }
+    button.teal { background: #0f766e; border-color: #14b8a6; color: #fff; }
+    button.danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.4); color: #fda4af; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    nav.tabs {
+      display: flex; gap: 8px; padding: 14px 24px 0; border-bottom: 1px solid var(--border);
+      background: var(--panel); overflow-x: auto;
+    }
+    nav.tabs button {
+      background: transparent; border: none; border-bottom: 2px solid transparent;
+      border-radius: 0; padding: 10px 14px; color: var(--muted);
+    }
+    nav.tabs button.active { color: #fff; border-bottom-color: var(--accent); }
+
+    main { max-width: 1320px; margin: 0 auto; padding: 22px 24px 60px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      margin-bottom: 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 170px; flex: 1; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; font-size: 13px; font-family: inherit;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    }
+    .score-high { color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .score-mid { color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+
+    .post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .post-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); background: #0f172a; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 99;
+      background: #1e293b; border: 1px solid var(--accent); color: #fff;
+      padding: 12px 16px; border-radius: 10px; font-size: 13px; display: none; max-width: 420px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    dialog {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 14px; max-width: 720px; width: 92vw; padding: 20px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+    .checkbox-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .checkbox-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    }
+    .checkbox-chip input { width: auto; }
+    .check-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark" id="brandInitials">{{ brand.name[:2].upper() }}</div>
+      <div>
+        <h1 id="brandTitle">{{ brand.name }} Marketing Agent</h1>
+        <p id="brandSubtitle">100% Free Local Engine • India Lead Finder • IG Daily Posts &amp; Follow-Ups</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="igStatusPill" class="pill warn">IG API: Checking...</span>
+      <span id="schedulePill" class="pill">Daily Schedule: --:--</span>
+      <button class="teal" onclick="syncCommentsNow()">Sync IG Comment Leads</button>
+      <button id="runDailyBtn" class="primary" onclick="runDailyNow()">Run Daily Agent Now</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" onclick="switchTab('overview', this)">Overview</button>
+    <button onclick="switchTab('leads', this)">Lead Search &amp; CRM</button>
+    <button onclick="switchTab('outreach', this)">Outreach &amp; Follow-Ups</button>
+    <button onclick="switchTab('posts', this)">Instagram Daily Posts</button>
+    <button onclick="switchTab('settings', this)">Brand &amp; API Settings</button>
+  </nav>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-pane active">
+      <div class="grid-4">
+        <div class="card">
+          <div class="kpi-label">Worthy Business Leads</div>
+          <div class="kpi-value" id="kpiTotalLeads">0</div>
+          <div class="kpi-sub"><span id="kpiNewLeads">0</span> new ready for outreach</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Outreach In Progress</div>
+          <div class="kpi-value" id="kpiContacted">0</div>
+          <div class="kpi-sub"><span id="kpiReplied">0</span> replied / converted</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Due Follow-Ups Today</div>
+          <div class="kpi-value" id="kpiDueFollowups" style="color: var(--amber);">0</div>
+          <div class="kpi-sub">Day-3 &amp; Day-7 follow-ups ready</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Instagram Posts</div>
+          <div class="kpi-value" id="kpiPosts">0</div>
+          <div class="kpi-sub"><span id="kpiPublished">0</span> published • <span id="kpiScheduled">0</span> queued</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Client Readiness Checklist</h3>
+        <div id="readinessList" class="muted">Checking setup...</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Due Follow-Ups Queue</h3>
+          <div id="overviewFollowups" class="muted">Loading...</div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Recent Agent Activity</h3>
+          <div id="overviewLogs" class="muted">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAD SEARCH & CRM -->
+    <section id="tab-leads" class="tab-pane">
+      <div class="card">
+        <h3 style="margin-top:0;">Search Lead-Worthy Businesses Anywhere in India (Free Local Engine)</h3>
+        <p class="muted" style="margin-top:0;">Automatically skips listicles/directories, deep-checks /contact &amp; JSON-LD for emails/IG handles, and detects website tech stack.</p>
+        <div class="form-row">
+          <div class="field">
+            <label>Target Location in India (Type any city, area, or state)</label>
+            <input id="searchLocation" list="indiaLocations" value="Pune, Maharashtra" placeholder="e.g. Bandra, Mumbai or Jaipur or Surat" />
+            <datalist id="indiaLocations">
+              {% for loc in locations %}
+              <option value="{{ loc }}"></option>
+              {% endfor %}
+            </datalist>
+          </div>
+          <div class="field">
+            <label>Business Niche</label>
+            <select id="searchNiche">
+              {% for key, label in niches.items() %}
+              <option value="{{ key }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field" style="max-width: 120px;">
+            <label>Max Leads</label>
+            <select id="searchLimit">
+              <option value="5">5</option>
+              <option value="8" selected>8</option>
+              <option value="12">12</option>
+              <option value="18">18</option>
+            </select>
+          </div>
+          <button id="searchLeadsBtn" class="primary" onclick="searchLiveLeads()">Search Worthy Leads</button>
+          <button onclick="document.getElementById('manualLeadDialog').showModal()">+ Add Lead</button>
+          <a class="btn" href="/api/leads/export.csv">Export CSV</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-row" style="margin-bottom: 12px;">
+          <div class="field">
+            <label>Filter Niche</label>
+            <select id="filterNiche" onchange="loadLeads()">
+              <option value="">All Niches</option>
+              {% for key, label in niches.items() %}
+              <option value="{{ key }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label>Filter Status</label>
+            <select id="filterStatus" onchange="loadLeads()">
+              <option value="">All Statuses</option>
+              <option value="new">New</option>
+              <option value="outreach_sent">Outreach Sent</option>
+              <option value="followup_1_sent">Follow-up 1 Sent</option>
+              <option value="followup_2_sent">Follow-up 2 Sent</option>
+              <option value="replied">Replied</option>
+              <option value="converted">Converted</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Search Name / Location / Website</label>
+            <input id="filterQuery" placeholder="Filter saved leads..." oninput="loadLeads()" />
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Score</th>
+                <th>Business</th>
+                <th>Contact &amp; Links</th>
+                <th>Tech Stack &amp; Audit</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTREACH & FOLLOW-UPS -->
+    <section id="tab-outreach" class="tab-pane">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="margin:0;">Outreach &amp; Follow-Up Queue</h3>
+            <p class="muted" style="margin:4px 0 0;">Tech-stack personalized DM &amp; Email pitches with Day-3 and Day-7 follow-up scheduling.</p>
+          </div>
+          <select id="outreachFilter" onchange="renderOutreachQueue()" style="max-width:240px;">
+            <option value="actionable">Actionable (New + Due Follow-Ups)</option>
+            <option value="new">New Leads Only</option>
+            <option value="due">Due Follow-Ups Only</option>
+            <option value="all">All Leads</option>
+          </select>
+        </div>
+      </div>
+      <div id="outreachCards"></div>
+    </section>
+
+    <!-- INSTAGRAM DAILY POSTS -->
+    <section id="tab-posts" class="tab-pane">
+      <div class="card">
+        <h3 style="margin-top:0;">Generate Daily Instagram Post + 1080×1080 Graphic</h3>
+        <div class="form-row">
+          <div class="field">
+            <label>Target Niche Pillar</label>
+            <select id="postNiche">
+              <option value="">Auto-Rotate Daily Pillar</option>
+              {% for key, label in niches.items() %}
+              <option value="{{ key }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label>Custom Topic (Optional)</label>
+            <input id="postTopic" placeholder="e.g. How AI chatbots double clinic bookings in Pune" />
+          </div>
+          <div class="field" style="max-width:170px;">
+            <label>Schedule Date</label>
+            <input id="postDate" type="date" />
+          </div>
+          <button id="genPostBtn" class="primary" onclick="generatePost()">Generate Post + Graphic</button>
+        </div>
+      </div>
+      <div id="postsGrid" class="post-grid"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab-pane">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Client / Brand Identity (Rebrand Anytime)</h3>
+          <div class="form-row" style="margin-bottom:10px;">
+            <div class="field"><label>Brand / Agency Name</label><input id="setBrandName" /></div>
+            <div class="field"><label>Sender / Founder Name</label><input id="setBrandFounder" /></div>
+          </div>
+          <div class="field" style="margin-bottom:10px;"><label>Tagline</label><input id="setBrandTagline" /></div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <div class="field"><label>Website</label><input id="setBrandWebsite" /></div>
+            <div class="field"><label>Contact Email</label><input id="setBrandEmail" /></div>
+          </div>
+          <div class="form-row" style="margin-bottom:12px;">
+            <div class="field"><label>Base Location</label><input id="setBrandLocation" /></div>
+            <div class="field">
+              <label>Default Outreach Tone</label>
+              <select id="setOutreachTone">
+                <option value="english">Professional English</option>
+                <option value="hinglish">Hinglish (Friendly India)</option>
+                <option value="marathi">Marathi (Local Maharashtra)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Instagram Graph API (Official Meta Integration)</h3>
+          <p class="muted">Requires Instagram Business Account linked to Facebook Page + Meta Token.</p>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Instagram User ID (IG_USER_ID)</label>
+            <input id="setIgUserId" placeholder="178414..." />
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Meta Access Token <span id="hintMetaToken" class="muted"></span></label>
+            <input id="setMetaToken" type="password" placeholder="EAAG..." />
+          </div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <div class="field"><label>Graph API Version</label><input id="setGraphVer" value="v21.0" /></div>
+            <div class="field">
+              <label>Auto-Publish Daily Post</label>
+              <select id="setAutoPub">
+                <option value="false">No — Queue for Review</option>
+                <option value="true">Yes — Auto-Publish Daily</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:10px;">
+            <div class="field">
+              <label>Auto-Reply CTA Comments</label>
+              <select id="setAutoReplyComments">
+                <option value="false">Manual Sync Only</option>
+                <option value="true">Yes — During Daily Run</option>
+              </select>
+            </div>
+            <div class="field"><label>CTA Keywords (comma separated)</label><input id="setCommentKeywords" /></div>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Free ImgBB API Key <span id="hintImgbbKey" class="muted"></span></label>
+            <input id="setImgbbKey" type="password" placeholder="Optional ImgBB key" />
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Public HTTPS Base URL (Optional — e.g. ngrok https://xxxx.ngrok-free.app)</label>
+            <input id="setPublicBase" placeholder="https://..." />
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="teal" onclick="verifyInstagram()">Test IG Connection</button>
+            <span id="igVerifyResult" class="muted" style="align-self:center;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Daily Automation Schedule &amp; Optional Email Outreach</h3>
+        <div class="form-row" style="margin-bottom:10px;">
+          <div class="field">
+            <label>Default India Location</label>
+            <input id="setDefaultLoc" list="indiaLocations" value="Pune, Maharashtra" />
+          </div>
+          <div class="field" style="max-width:110px;">
+            <label>Run Hour (24h)</label>
+            <input id="setRunHour" type="number" min="0" max="23" value="9" />
+          </div>
+          <div class="field" style="max-width:110px;">
+            <label>Run Min</label>
+            <input id="setRunMin" type="number" min="0" max="59" value="30" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>Default Daily Lead Niches</label>
+          <div class="checkbox-grid" id="defaultNichesBox">
+            {% for key, label in niches.items() %}
+            <label class="checkbox-chip">
+              <input type="checkbox" value="{{ key }}" checked /> {{ label }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:14px;">
+          <div class="field"><label>SMTP Host (Optional Email)</label><input id="setSmtpHost" placeholder="smtp.gmail.com" /></div>
+          <div class="field" style="max-width:100px;"><label>Port</label><input id="setSmtpPort" value="587" /></div>
+          <div class="field"><label>SMTP User</label><input id="setSmtpUser" placeholder="info@scriptedwebs.in" /></div>
+          <div class="field"><label>SMTP App Password <span id="hintSmtpPass" class="muted"></span></label><input id="setSmtpPass" type="password" placeholder="Leave blank to keep" /></div>
+          <div class="field"><label>OpenAI Key <span id="hintOpenaiKey" class="muted"></span></label><input id="setOpenaiKey" type="password" placeholder="Optional" /></div>
+        </div>
+        <button class="primary" onclick="saveSettings()">Save All Settings</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="manualLeadDialog">
+    <h3 style="margin-top:0;">Add Business Lead Manually</h3>
+    <div class="form-row" style="margin-bottom:10px;">
+      <div class="field"><label>Business Name</label><input id="mName" /></div>
+      <div class="field"><label>Location (India)</label><input id="mLoc" list="indiaLocations" value="Pune, Maharashtra" /></div>
+    </div>
+    <div class="form-row" style="margin-bottom:10px;">
+      <div class="field">
+        <label>Niche</label>
+        <select id="mNiche">
+          {% for key, label in niches.items() %}
+          <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Website</label><input id="mWeb" placeholder="https://..." /></div>
+    </div>
+    <div class="form-row" style="margin-bottom:14px;">
+      <div class="field"><label>Instagram Handle</label><input id="mIg" placeholder="@brandname" /></div>
+      <div class="field"><label>Email</label><input id="mEmail" placeholder="hello@brand.in" /></div>
+      <div class="field"><label>Phone</label><input id="mPhone" /></div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button onclick="document.getElementById('manualLeadDialog').close()">Cancel</button>
+      <button class="primary" onclick="createManualLead()">Save Lead</button>
+    </div>
+  </dialog>
+
+  <dialog id="leadOutreachDialog">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h3 id="dlgLeadTitle" style="margin:0;">Outreach Messages</h3>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <select id="dlgTone" style="width:auto;">
+          <option value="english">English</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="marathi">Marathi</option>
+        </select>
+        <button onclick="regenModalTone()">Regenerate</button>
+      </div>
+    </div>
+    <p id="dlgLeadMeta" class="muted"></p>
+    <div class="field" style="margin-bottom:10px;"><label>Initial DM / Pitch</label><textarea id="dlgInitialMsg"></textarea></div>
+    <div class="field" style="margin-bottom:10px;"><label>Day-3 Follow-Up 1</label><textarea id="dlgFu1Msg"></textarea></div>
+    <div class="field" style="margin-bottom:12px;"><label>Day-7 Follow-Up 2</label><textarea id="dlgFu2Msg"></textarea></div>
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button onclick="copyField('dlgInitialMsg')">Copy DM</button>
+        <button class="primary" onclick="saveModalMessages()">Save Edits</button>
+        <button class="teal" onclick="advanceModalStep('initial')">Mark DM Sent</button>
+      </div>
+      <button onclick="document.getElementById('leadOutreachDialog').close()">Close</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const NICHE_LABELS = {{ niches | tojson }};
+    let allLeads = [];
+    let currentModalLeadId = null;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.style.display = 'none', 4000);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (name === 'leads') loadLeads();
+      if (name === 'outreach') loadLeads().then(renderOutreachQueue);
+      if (name === 'posts') loadPosts();
+      if (name === 'settings') loadSettings();
+      if (name === 'overview') loadOverview();
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || data.error || 'Request failed');
+      return data;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function loadOverview() {
+      const data = await api('/api/overview');
+      if (data.brand && data.brand.name) {
+        document.getElementById('brandTitle').textContent = `${data.brand.name} Marketing Agent`;
+        document.getElementById('brandInitials').textContent = data.brand.name.slice(0, 2).toUpperCase();
+        document.title = `${data.brand.name} — Instagram Marketing Agent`;
+      }
+      const st = data.stats;
+      document.getElementById('kpiTotalLeads').textContent = st.total_leads;
+      document.getElementById('kpiNewLeads').textContent = st.new_leads;
+      document.getElementById('kpiContacted').textContent = st.contacted_leads;
+      document.getElementById('kpiReplied').textContent = st.replied_or_converted;
+      document.getElementById('kpiDueFollowups').textContent = st.due_followups;
+      document.getElementById('kpiPosts').textContent = st.total_posts;
+      document.getElementById('kpiPublished').textContent = st.published_posts;
+      document.getElementById('kpiScheduled').textContent = st.scheduled_posts;
+
+      const pill = document.getElementById('igStatusPill');
+      pill.textContent = data.ig_configured ? 'IG API: Connected' : 'IG API: Needs Setup';
+      pill.className = 'pill ' + (data.ig_configured ? 'ok' : 'warn');
+      document.getElementById('schedulePill').textContent = `Daily Run: ${data.daily_schedule} (${data.default_location})`;
+
+      document.getElementById('readinessList').innerHTML = `
+        <div class="check-row"><span><strong>1. Free Local Lead Search + Website Auditor + Post Graphics</strong></span><span class="pill ok">Ready (Free)</span></div>
+        <div class="check-row"><span><strong>2. Instagram Business API Credentials (Auto-Post &amp; Comment Leads)</strong></span><span class="pill ${data.ig_configured ? 'ok' : 'warn'}">${data.ig_configured ? 'Configured' : 'Add in Settings'}</span></div>
+        <div class="check-row"><span><strong>3. Public HTTPS Image Host (ImgBB free key or ngrok URL)</strong></span><span class="pill ${data.image_hosting_ready ? 'ok' : 'warn'}">${data.image_hosting_ready ? 'Ready' : 'Optional for Auto-Post'}</span></div>
+        <div class="check-row"><span><strong>4. SMTP Email Outreach</strong></span><span class="pill ${data.smtp_configured ? 'ok' : 'warn'}">${data.smtp_configured ? 'Configured' : 'Optional (DM Queue Ready)'}</span></div>
+      `;
+
+      const fuEl = document.getElementById('overviewFollowups');
+      if (!data.due_followups.length) {
+        fuEl.innerHTML = '<p class="muted">No follow-ups due today. Search leads or send initial outreach.</p>';
+      } else {
+        fuEl.innerHTML = data.due_followups.slice(0, 8).map(l => `
+          <div class="check-row">
+            <div><strong>${esc(l.name)}</strong> <span class="badge">${esc(NICHE_LABELS[l.niche] || l.niche)}</span><div class="muted">${esc(l.location)} • ${esc(l.status)}</div></div>
+            <button onclick="openOutreachModal(${l.id})">Open Pitch</button>
+          </div>
+        `).join('');
+      }
+
+      const logsEl = document.getElementById('overviewLogs');
+      logsEl.innerHTML = data.logs.length
+        ? data.logs.slice(0, 10).map(lg => `<div style="padding:6px 0; border-bottom:1px solid var(--border);"><span class="badge">${esc(lg.category)}</span> ${esc(lg.message)} <div class="muted">${esc(lg.created_at)}</div></div>`).join('')
+        : '<p class="muted">No activity logged yet.</p>';
+    }
+
+    async function loadLeads() {
+      const niche = document.getElementById('filterNiche').value;
+      const status = document.getElementById('filterStatus').value;
+      const search = document.getElementById('filterQuery').value;
+      const qs = new URLSearchParams({ niche, status, search });
+      const data = await api('/api/leads?' + qs.toString());
+      allLeads = data.leads;
+      renderLeadsTable();
+    }
+
+    function renderLeadsTable() {
+      const body = document.getElementById('leadsTableBody');
+      if (!allLeads.length) {
+        body.innerHTML = '<tr><td colspan="6" class="muted">No leads yet. Pick any India location + niche above and click "Search Worthy Leads".</td></tr>';
+        return;
+      }
+      body.innerHTML = allLeads.map(l => `
+        <tr>
+          <td><span class="badge ${l.opportunity_score >= 75 ? 'score-high' : 'score-mid'}">${l.opportunity_score}</span></td>
+          <td>
+            <strong>${esc(l.name)}</strong><br/>
+            <span class="badge">${esc(NICHE_LABELS[l.niche] || l.niche)}</span>
+            <span class="muted">${esc(l.location)}</span>
+            ${l.site_summary ? `<div class="muted" style="max-width:220px; margin-top:4px;">${esc(l.site_summary)}</div>` : ''}
+          </td>
+          <td>
+            ${l.website ? `<a href="${esc(l.website)}" target="_blank" style="color:#93c5fd;">Website</a><br/>` : '<span class="muted">No website</span><br/>'}
+            ${l.instagram_handle ? `<a href="https://instagram.com/${esc(l.instagram_handle.replace('@',''))}" target="_blank" style="color:#f472b6;">${esc(l.instagram_handle)}</a><br/>` : ''}
+            ${l.email ? `<span class="muted">${esc(l.email)}</span><br/>` : ''}
+            ${l.phone ? `<span class="muted">${esc(l.phone)}</span>` : ''}
+          </td>
+          <td style="max-width:260px;">
+            ${l.tech_stack ? `<span class="badge" style="margin-bottom:4px;">${esc(l.tech_stack)}</span><br/>` : ''}
+            <span class="muted">${esc(l.audit_notes)}</span>
+          </td>
+          <td>
+            <select onchange="updateLeadStatus(${l.id}, this.value)">
+              ${['new','outreach_sent','followup_1_sent','followup_2_sent','replied','converted','archived'].map(st => `<option value="${st}" ${l.status===st?'selected':''}>${st}</option>`).join('')}
+            </select>
+            ${l.next_followup_at ? `<div class="muted">Next FU: ${esc(l.next_followup_at.slice(0,10))}</div>` : ''}
+          </td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button onclick="openOutreachModal(${l.id})">DM / Pitch</button>
+              <button class="danger" onclick="removeLead(${l.id})">Del</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function searchLiveLeads() {
+      const btn = document.getElementById('searchLeadsBtn');
+      btn.disabled = true; btn.textContent = 'Searching & Auditing...';
+      try {
+        const res = await api('/api/leads/search', {
+          method: 'POST',
+          body: JSON.stringify({
+            location: document.getElementById('searchLocation').value,
+            niche: document.getElementById('searchNiche').value,
+            limit: Number(document.getElementById('searchLimit').value),
+            audit_sites: true,
+          }),
+        });
+        toast(`Found ${res.found_count} worthy leads, added ${res.added_count} new to CRM.`);
+        await loadLeads();
+        loadOverview();
+      } catch (e) {
+        toast('Search error: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Search Worthy Leads';
+      }
+    }
+
+    async function createManualLead() {
+      try {
+        await api('/api/leads', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('mName').value,
+            location: document.getElementById('mLoc').value,
+            niche: document.getElementById('mNiche').value,
+            website: document.getElementById('mWeb').value,
+            instagram_handle: document.getElementById('mIg').value,
+            email: document.getElementById('mEmail').value,
+            phone: document.getElementById('mPhone').value,
+          }),
+        });
+        document.getElementById('manualLeadDialog').close();
+        toast('Lead saved!');
+        loadLeads();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function updateLeadStatus(id, status) {
+      await api(`/api/leads/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
+      toast('Status updated');
+      loadOverview();
+    }
+
+    async function removeLead(id) {
+      await api(`/api/leads/${id}`, { method: 'DELETE' });
+      toast('Lead deleted');
+      loadLeads();
+      loadOverview();
+    }
+
+    async function openOutreachModal(id) {
+      let lead = allLeads.find(l => l.id === id);
+      if (!lead) {
+        try {
+          const res = await api(`/api/leads/${id}`);
+          lead = res.lead;
+          if (lead) allLeads.push(lead);
+        } catch (e) {
+          toast('Could not load lead: ' + e.message);
+          return;
+        }
+      }
+      if (!lead) return;
+      currentModalLeadId = id;
+      document.getElementById('dlgLeadTitle').textContent = `Outreach — ${lead.name}`;
+      document.getElementById('dlgLeadMeta').textContent = `${NICHE_LABELS[lead.niche] || lead.niche} • ${lead.location} • ${lead.tech_stack || 'Site'} • ${lead.instagram_handle || lead.email || lead.website || 'No handle'}`;
+      document.getElementById('dlgInitialMsg').value = lead.outreach_message || '';
+      document.getElementById('dlgFu1Msg').value = lead.followup_1_message || '';
+      document.getElementById('dlgFu2Msg').value = lead.followup_2_message || '';
+      document.getElementById('leadOutreachDialog').showModal();
+    }
+
+    async function regenModalTone() {
+      if (!currentModalLeadId) return;
+      const tone = document.getElementById('dlgTone').value;
+      const res = await api(`/api/leads/${currentModalLeadId}/regenerate-messages`, {
+        method: 'POST',
+        body: JSON.stringify({ tone }),
+      });
+      document.getElementById('dlgInitialMsg').value = res.lead.outreach_message || '';
+      document.getElementById('dlgFu1Msg').value = res.lead.followup_1_message || '';
+      document.getElementById('dlgFu2Msg').value = res.lead.followup_2_message || '';
+      toast(`Regenerated in ${tone} tone!`);
+      await loadLeads();
+      renderOutreachQueue();
+    }
+
+    async function saveModalMessages() {
+      if (!currentModalLeadId) return;
+      await api(`/api/leads/${currentModalLeadId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          outreach_message: document.getElementById('dlgInitialMsg').value,
+          followup_1_message: document.getElementById('dlgFu1Msg').value,
+          followup_2_message: document.getElementById('dlgFu2Msg').value,
+        }),
+      });
+      toast('Messages saved!');
+      loadLeads();
+    }
+
+    async function advanceModalStep(step) {
+      if (!currentModalLeadId) return;
+      await api(`/api/leads/${currentModalLeadId}/advance`, {
+        method: 'POST',
+        body: JSON.stringify({ step }),
+      });
+      toast('Outreach logged & follow-up scheduled!');
+      document.getElementById('leadOutreachDialog').close();
+      await loadLeads();
+      renderOutreachQueue();
+      loadOverview();
+    }
+
+    function renderOutreachQueue() {
+      const mode = document.getElementById('outreachFilter').value;
+      const today = new Date().toISOString().slice(0, 10);
+      const filtered = allLeads.filter(l => {
+        const isDue = (l.status === 'outreach_sent' || l.status === 'followup_1_sent') && l.next_followup_at && l.next_followup_at.slice(0,10) <= today;
+        if (mode === 'new') return l.status === 'new';
+        if (mode === 'due') return isDue;
+        if (mode === 'actionable') return l.status === 'new' || isDue;
+        return true;
+      });
+      const container = document.getElementById('outreachCards');
+      if (!filtered.length) {
+        container.innerHTML = '<div class="card muted">Nothing in this outreach queue right now.</div>';
+        return;
+      }
+      container.innerHTML = filtered.map(l => {
+        const step = l.status === 'new' ? 'initial' : (l.status === 'outreach_sent' ? 'followup_1' : 'followup_2');
+        const msg = step === 'initial' ? l.outreach_message : (step === 'followup_1' ? l.followup_1_message : l.followup_2_message);
+        const stepLabel = step === 'initial' ? 'Initial DM' : (step === 'followup_1' ? 'Follow-Up 1 (Day 3)' : 'Follow-Up 2 (Day 7)');
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <strong>${esc(l.name)}</strong> <span class="badge">${esc(NICHE_LABELS[l.niche] || l.niche)}</span> <span class="badge">${esc(stepLabel)}</span>
+                ${l.tech_stack ? `<span class="badge">${esc(l.tech_stack)}</span>` : ''}
+                <div class="muted">${esc(l.location)} • ${esc(l.audit_notes)}</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${l.instagram_handle ? `<a class="btn" target="_blank" href="https://instagram.com/${esc(l.instagram_handle.replace('@',''))}">Open IG (${esc(l.instagram_handle)})</a>` : ''}
+                <button onclick="navigator.clipboard.writeText(document.getElementById('om-${l.id}').value); toast('Copied!')">Copy Message</button>
+                <button class="teal" onclick="advanceLeadDirect(${l.id}, '${step}')">Mark Sent</button>
+                ${l.email ? `<button class="primary" onclick="sendEmailLead(${l.id})">Send Email</button>` : ''}
+              </div>
+            </div>
+            <textarea id="om-${l.id}">${esc(msg)}</textarea>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function advanceLeadDirect(id, step) {
+      await api(`/api/leads/${id}/advance`, { method: 'POST', body: JSON.stringify({ step }) });
+      toast('Marked sent & next follow-up scheduled.');
+      await loadLeads();
+      renderOutreachQueue();
+      loadOverview();
+    }
+
+    async function sendEmailLead(id) {
+      const body = document.getElementById(`om-${id}`).value;
+      try {
+        await api(`/api/leads/${id}/send-email`, { method: 'POST', body: JSON.stringify({ body }) });
+        toast('Email sent & follow-up scheduled!');
+        await loadLeads();
+        renderOutreachQueue();
+      } catch (e) { toast(e.message); }
+    }
+
+    function copyField(id) {
+      navigator.clipboard.writeText(document.getElementById(id).value);
+      toast('Copied to clipboard!');
+    }
+
+    async function generatePost() {
+      const btn = document.getElementById('genPostBtn');
+      btn.disabled = true; btn.textContent = 'Generating...';
+      try {
+        await api('/api/posts/generate', {
+          method: 'POST',
+          body: JSON.stringify({
+            target_niche: document.getElementById('postNiche').value,
+            custom_topic: document.getElementById('postTopic').value,
+            scheduled_date: document.getElementById('postDate').value,
+          }),
+        });
+        toast('New Instagram post + 1080x1080 graphic ready!');
+        loadPosts();
+        loadOverview();
+      } catch (e) { toast(e.message); }
+      finally { btn.disabled = false; btn.textContent = 'Generate Post + Graphic'; }
+    }
+
+    async function loadPosts() {
+      const data = await api('/api/posts');
+      const grid = document.getElementById('postsGrid');
+      if (!data.posts.length) {
+        grid.innerHTML = '<div class="card muted">No posts generated yet. Click "Generate Post + Graphic" above.</div>';
+        return;
+      }
+      grid.innerHTML = data.posts.map(p => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="badge">${esc(p.pillar)}</span>
+            <span class="badge">${esc(p.status.toUpperCase())} • ${esc(p.scheduled_date)}</span>
+          </div>
+          ${p.image_path ? `<img class="post-img" src="/media/${esc(p.image_path)}?t=${Date.now()}" alt="${esc(p.title)}" />` : ''}
+          <div class="field" style="margin-top:10px;"><label>Headline</label><input id="p-head-${p.id}" value="${esc(p.headline)}" /></div>
+          <div class="field" style="margin-top:8px;"><label>Caption</label><textarea id="p-cap-${p.id}">${esc(p.caption)}</textarea></div>
+          <div class="field" style="margin-top:8px;"><label>Hashtags</label><input id="p-tags-${p.id}" value="${esc(p.hashtags)}" /></div>
+          <div class="field" style="margin-top:8px;"><label>Public HTTPS Image URL (Optional override for IG Graph API)</label><input id="p-url-${p.id}" value="${esc(p.public_image_url)}" placeholder="Leave blank if ImgBB or PUBLIC_BASE_URL is set" /></div>
+          ${p.error_message ? `<p style="color:#fda4af; font-size:12px;">${esc(p.error_message)}</p>` : ''}
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button onclick="savePost(${p.id}, false)">Save</button>
+            <button onclick="savePost(${p.id}, true)">Regen Graphic</button>
+            ${p.image_path ? `<a class="btn" download href="/media/${esc(p.image_path)}">Download PNG</a>` : ''}
+            <button class="primary" onclick="publishPost(${p.id})" ${p.status==='published'?'disabled':''}>${p.status==='published'?'Published':'Publish to IG'}</button>
+            <button class="danger" onclick="removePost(${p.id})">Del</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function savePost(id, regen) {
+      await api(`/api/posts/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          headline: document.getElementById(`p-head-${id}`).value,
+          caption: document.getElementById(`p-cap-${id}`).value,
+          hashtags: document.getElementById(`p-tags-${id}`).value,
+          public_image_url: document.getElementById(`p-url-${id}`).value,
+          regenerate_image: regen,
+        }),
+      });
+      toast(regen ? 'Post saved & graphic regenerated!' : 'Post saved!');
+      loadPosts();
+    }
+
+    async function publishPost(id) {
+      try {
+        await savePost(id, false);
+        await api(`/api/posts/${id}/publish`, { method: 'POST' });
+        toast('Published to Instagram!');
+        loadPosts();
+        loadOverview();
+      } catch (e) { toast('Publish failed: ' + e.message); loadPosts(); }
+    }
+
+    async function removePost(id) {
+      await api(`/api/posts/${id}`, { method: 'DELETE' });
+      toast('Post deleted');
+      loadPosts();
+      loadOverview();
+    }
+
+    async function runDailyNow() {
+      const btn = document.getElementById('runDailyBtn');
+      btn.disabled = true; btn.textContent = 'Running Agent...';
+      try {
+        const res = await api('/api/agent/run-daily', { method: 'POST', body: JSON.stringify({ leads_per_niche: 2 }) });
+        const s = res.summary;
+        toast(`Daily run done (${s.location}): +${s.new_leads_added} worthy leads, ${s.due_followups} follow-ups due.`);
+        loadOverview();
+      } catch (e) { toast('Daily run error: ' + e.message); }
+      finally { btn.disabled = false; btn.textContent = 'Run Daily Agent Now'; }
+    }
+
+    async function syncCommentsNow() {
+      try {
+        const res = await api('/api/instagram/sync-comments', { method: 'POST' });
+        toast(`Comment sync done: ${res.replies_sent} replies sent, ${res.leads_added} hot leads added.`);
+        loadOverview();
+      } catch (e) { toast('Comment sync: ' + e.message); }
+    }
+
+    async function loadSettings() {
+      const s = await api('/api/settings');
+      document.getElementById('setBrandName').value = s.BRAND_NAME || '';
+      document.getElementById('setBrandFounder').value = s.BRAND_FOUNDER || '';
+      document.getElementById('setBrandTagline').value = s.BRAND_TAGLINE || '';
+      document.getElementById('setBrandWebsite').value = s.BRAND_WEBSITE || '';
+      document.getElementById('setBrandEmail').value = s.BRAND_EMAIL || '';
+      document.getElementById('setBrandLocation').value = s.BRAND_LOCATION || '';
+      document.getElementById('setOutreachTone').value = s.OUTREACH_TONE || 'english';
+      document.getElementById('setIgUserId').value = s.IG_USER_ID || '';
+      document.getElementById('setGraphVer').value = s.GRAPH_API_VERSION || 'v21.0';
+      document.getElementById('setAutoPub').value = s.AUTO_PUBLISH_IG || 'false';
+      document.getElementById('setAutoReplyComments').value = s.AUTO_REPLY_COMMENTS || 'false';
+      document.getElementById('setCommentKeywords').value = s.COMMENT_KEYWORDS || '';
+      document.getElementById('setPublicBase').value = s.PUBLIC_BASE_URL || '';
+      document.getElementById('setDefaultLoc').value = s.DEFAULT_LOCATION || 'Pune, Maharashtra';
+      document.getElementById('setRunHour').value = s.DAILY_RUN_HOUR || '9';
+      document.getElementById('setRunMin').value = s.DAILY_RUN_MINUTE || '30';
+      document.getElementById('setSmtpHost').value = s.SMTP_HOST || '';
+      document.getElementById('setSmtpPort').value = s.SMTP_PORT || '587';
+      document.getElementById('setSmtpUser').value = s.SMTP_USER || '';
+      document.getElementById('hintMetaToken').textContent = s.META_ACCESS_TOKEN_SET ? '(Saved — leave blank to keep)' : '(Not set)';
+      document.getElementById('hintImgbbKey').textContent = s.IMGBB_API_KEY_SET ? '(Saved — leave blank to keep)' : '(Optional — free HTTPS image host)';
+      document.getElementById('hintSmtpPass').textContent = s.SMTP_PASSWORD_SET ? '(Saved)' : '(Optional)';
+      document.getElementById('hintOpenaiKey').textContent = s.OPENAI_API_KEY_SET ? '(Saved)' : '(Optional)';
+      const activeNiches = new Set((s.DEFAULT_NICHES || '').split(','));
+      document.querySelectorAll('#defaultNichesBox input[type=checkbox]').forEach(cb => {
+        cb.checked = activeNiches.has(cb.value);
+      });
+    }
+
+    async function saveSettings() {
+      const selectedNiches = Array.from(document.querySelectorAll('#defaultNichesBox input:checked')).map(c => c.value);
+      await api('/api/settings', {
+        method: 'POST',
+        body: JSON.stringify({
+          BRAND_NAME: document.getElementById('setBrandName').value,
+          BRAND_FOUNDER: document.getElementById('setBrandFounder').value,
+          BRAND_TAGLINE: document.getElementById('setBrandTagline').value,
+          BRAND_WEBSITE: document.getElementById('setBrandWebsite').value,
+          BRAND_EMAIL: document.getElementById('setBrandEmail').value,
+          BRAND_LOCATION: document.getElementById('setBrandLocation').value,
+          OUTREACH_TONE: document.getElementById('setOutreachTone').value,
+          IG_USER_ID: document.getElementById('setIgUserId').value,
+          META_ACCESS_TOKEN: document.getElementById('setMetaToken').value,
+          GRAPH_API_VERSION: document.getElementById('setGraphVer').value,
+          IMGBB_API_KEY: document.getElementById('setImgbbKey').value,
+          PUBLIC_BASE_URL: document.getElementById('setPublicBase').value,
+          OPENAI_API_KEY: document.getElementById('setOpenaiKey').value,
+          SMTP_HOST: document.getElementById('setSmtpHost').value,
+          SMTP_PORT: document.getElementById('setSmtpPort').value,
+          SMTP_USER: document.getElementById('setSmtpUser').value,
+          SMTP_PASSWORD: document.getElementById('setSmtpPass').value,
+          DAILY_RUN_HOUR: document.getElementById('setRunHour').value,
+          DAILY_RUN_MINUTE: document.getElementById('setRunMin').value,
+          AUTO_PUBLISH_IG: document.getElementById('setAutoPub').value,
+          AUTO_REPLY_COMMENTS: document.getElementById('setAutoReplyComments').value,
+          COMMENT_KEYWORDS: document.getElementById('setCommentKeywords').value,
+          DEFAULT_LOCATION: document.getElementById('setDefaultLoc').value,
+          DEFAULT_NICHES: selectedNiches.join(','),
+        }),
+      });
+      toast('Settings saved & daily scheduler updated!');
+      loadOverview();
+    }
+
+    async function verifyInstagram() {
+      const out = document.getElementById('igVerifyResult');
+      out.textContent = 'Checking Meta Graph API...';
+      try {
+        const res = await api('/api/instagram/verify');
+        out.textContent = res.ok
+          ? `Connected: @${res.profile.username || res.profile.id} (${res.profile.followers_count ?? 0} followers)`
+          : `Error: ${res.error}`;
+      } catch (e) { out.textContent = e.message; }
+    }
+
+    const nowLocal = new Date();
+    const localIsoDate = new Date(nowLocal.getTime() - nowLocal.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    document.getElementById('postDate').value = localIsoDate;
+    loadOverview();
+  </script>
+</body>
+</html>
